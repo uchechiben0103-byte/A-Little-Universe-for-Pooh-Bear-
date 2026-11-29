@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+ <title>A Little Universe for Pooh Bear 🐻🧡</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- WELCOME -->
+<section class="screen active" id="welcome">
+  <div class="welcome-content">
+    <div class="gold-star">✦</div>
+    <p class="eyebrow">A LITTLE SOMETHING JUST FOR YOU</p>
+    <h1>Happy Birthday,<br><span>🐻🧡 Ejiro</span></h1>
+    <p class="intro">Tonight, the stars have something special waiting for you.</p>
+    <button class="gold-btn" onclick="enterExperience()">
+      ENTER YOUR SURPRISE <span>✦</span>
+    </button>
+    <p class="small-note">Made with love, just for you.</p>
+  </div>
+</section>
+
+<!-- MAIN EXPERIENCE -->
+<section class="screen" id="main">
+
+  <header>
+    <div class="brand">FOR EJIRO <span>✦</span></div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <p class="eyebrow">YOUR SPECIAL DAY</p>
+      <h1>A little universe<br>made just for <span>you.</span></h1>
+      <p>Some moments deserve to be celebrated in their own special way.</p>
+    </div>
+
+    <!-- OUR STORY -->
+    <div class="section-heading">
+      <span>01 — THE MEMORIES</span>
+      <h2>Our Little Story</h2>
+      <p>A few moments that will always have a place in my heart.</p>
+    </div>
+
+    <div class="timeline">
+
+      <article class="memory">
+        <span class="memory-number">01</span>
+        <h3>Where it began</h3>
+        <p>Who knew a little conversation, a familiar face and a few unexpected moments would become part of such a special story?</p>
+        <span class="memory-tag">THE BEGINNING</span>
+      </article>
+
+      <article class="memory">
+        <span class="memory-number">02</span>
+        <h3>Our first conversations</h3>
+        <p>From talking about our mothers to getting to know each other, those little conversations became memories of their own.</p>
+        <span class="memory-tag">LITTLE DETAILS</span>
+      </article>
+
+      <article class="memory">
+        <span class="memory-number">03</span>
+        <h3>Lagos Bistro</h3>
+        <p>Our first date. Burgers, chips, rice and a memory that deserves its own little place in our story.</p>
+        <span class="memory-tag">OUR FIRST DATE</span>
+      </article>
+
+      <article class="memory">
+        <span class="memory-number">04</span>
+        <h3>The Haribo ring</h3>
+        <p>The magical moment you asked me out with that little Haribo ring. It was such a sweet and unforgettable way to ask, and a moment I will always remember.</p>
+        <span class="memory-tag">THE DAY YOU ASKED ME OUT</span>
+      </article>
+
+    </div>
+
+    <!-- PHOTO GALLERY -->
+    <section class="photo-gallery" id="ourPictures">
+      <div class="section-heading">
+        <span>02 — OUR LITTLE COLLECTION</span>
+        <h2>Moments With You</h2>
+        <p>Eight pictures, countless memories. 🐻🧡</p>
+      </div>
+
+      <div class="photo-grid">
+        <div class="photo-item"><img src="images/IMG_4184.jpeg" alt="Our memory 1" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_7827.jpeg" alt="Our memory 2" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_6119.jpeg" alt="Our memory 3" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_5936.jpeg" alt="Our memory 4" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_6122.jpeg" alt="Our memory 5" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_4369.jpeg" alt="Our memory 6" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_4367.jpeg" alt="Our memory 7" onclick="viewPhoto(this)"></div>
+        <div class="photo-item"><img src="images/IMG_4037.jpeg" alt="Our memory 8" onclick="viewPhoto(this)"></div>
+      </div>
+
+      <div class="photo-lightbox hidden" id="photoLightbox" onclick="closePhoto()">
+        <button class="photo-close" onclick="event.stopPropagation(); closePhoto()">×</button>
+        <img id="expandedPhoto" src="" alt="Expanded memory">
+        <p>🐻🧡 A little memory with you</p>
+      </div>
+    </section>
+
+    <!-- MEMORY QUIZ -->
+    <div class="section-heading">
+      <span>03 — LET'S PLAY</span>
+      <h2>How Well Do You Remember?</h2>
+      <p>Let's see how much you remember about us.</p>
+    </div>
+
+    <div class="game-card" id="quiz">
+      <div class="game-top">
+        <span>THE MEMORY QUIZ</span>
+        <span id="quizProgress">01 / 04</span>
+      </div>
+
+      <div class="progress"><div id="progressBar"></div></div>
+      <h3 id="question">Where did we go on our first date?</h3>
+      <div class="answers" id="answers"></div>
+      <p id="quizFeedback" aria-live="polite"></p>
+
+      <button class="gold-btn hidden" id="nextQuestion" onclick="nextQuestion()">NEXT QUESTION →</button>
+      <div id="quizResult" class="hidden"></div>
+    </div>
+
+    <!-- HARIBO PUZZLE -->
+    <div class="section-heading">
+      <span>04 — THE SECRET</span>
+      <h2>Unlock Your Surprise</h2>
+      <p>Every little memory has a clue. Can you solve this one?</p>
+    </div>
+
+    <div class="game-card puzzle-card">
+      <div class="puzzle-symbol">🔐</div>
+      <p class="eyebrow">YOUR SECRET CLUE</p>
+      <h3>Remember the little sweet ring?</h3>
+      <p class="clue">It was made from a sweet treat. What was it called?</p>
+      <input id="puzzleAnswer" type="text" placeholder="Enter your answer..." autocomplete="off">
+      <button class="gold-btn" onclick="checkPuzzle()">UNLOCK MY SURPRISE</button>
+      <p id="puzzleFeedback" aria-live="polite"></p>
+
+      <div id="secretMessage" class="hidden secret-message">
+        <span>✦ YOU UNLOCKED IT ✦</span>
+        <h3>A little wish for you...</h3>
+        <p>May this new chapter bring you beautiful surprises, unexpected blessings and everything your heart has been quietly hoping for. 🧡</p>
+      </div>
+    </div>
+
+    <!-- BIRTHDAY WISH -->
+    <div class="section-heading">
+      <span>05 — MY WISH FOR YOU</span>
+      <h2>If I Could Wish You Anything...</h2>
+    </div>
+
+    <div class="wish-card">
+      <div class="wish-star">✧</div>
+      <h2>My Birthday Wish</h2>
+      <p>I wish you a year filled with peace, answered prayers, growth, laughter and beautiful memories. May God guide your steps, bless your work and give you countless reasons to smile.</p>
+      <p class="wish-ending">You deserve a beautiful year ahead. 🧡</p>
+    </div>
+
+    <!-- APOLOGY -->
+    <section class="heart-section">
+      <div class="section-heading">
+        <span>06 — FROM MY HEART</span>
+        <h2>Something I Need You to Know</h2>
+        <p>There are things I never want you to doubt.</p>
+      </div>
+
+      <div class="heart-card">
+        <div class="heart-symbol">♡</div>
+        <h3>I'm Truly Sorry, Pooh Bear.</h3>
+
+        <p>
+          I know I hurt you, and I know that my actions damaged
+          something precious between us. I am not going to make
+          excuses or pretend that saying sorry can undo the pain
+          I caused.
+        </p>
+
+        <p>
+          I wish I had made better choices and protected your
+          heart the way you deserved. You didn't deserve to be
+          put through that, and I am genuinely sorry.
+        </p>
+
+        <p>
+          I love you, Ejay. I want you to know that my love for
+          you is real, and I don't take what we have for granted.
+          I understand that trust cannot simply be requested;
+          it has to be rebuilt through honesty, patience and
+          consistent actions.
+        </p>
+
+        <p>
+          I don't expect you to forget what happened or feel
+          differently overnight. I just hope that, with time,
+          my actions can show you how much I mean the words
+          I'm saying today.
+        </p>
+
+        <p class="heart-closing">
+          I'm sorry for the hurt I caused you. I love you. ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- LOVE POEMS -->
+    <section class="poems-section">
+      <div class="section-heading">
+        <span>07 — WORDS FROM MY HEART</span>
+        <h2>For You, Ejay</h2>
+        <p>Some feelings are easier to put into poems.</p>
+      </div>
+
+      <article class="poem-card">
+        <p class="poem-label">A LETTER OF REGRET</p>
+        <h3>To Ejay</h3>
+
+        <div class="poem-lines">
+          <p>
+            I wish I could go back in time<br>
+            And change every wrong of mine<br>
+            I wish I had protected your heart<br>
+            Before I tore our trust apart
+          </p>
+
+          <p>
+            I hate that I became your pain<br>
+            The reason you question us again<br>
+            You gave me your heart you gave me your trust<br>
+            And I broke something precious to us
+          </p>
+
+          <p>
+            I know sorry can't make it right<br>
+            Or take away what keeps you up at night<br>
+            But I hope one day when the pain is gone<br>
+            You will see the love that I still hold on
+          </p>
+
+          <p>
+            I can't undo what I put you through<br>
+            But I can become someone better for you<br>
+            And if your heart ever lets me in<br>
+            I will spend my days protecting it again
+          </p>
+        </div>
+      </article>
+
+      <article class="poem-card">
+        <p class="poem-label">MY FAVOURITE HELLO</p>
+        <h3>Always You</h3>
+
+        <div class="poem-lines">
+          <p>
+            You will always be my favourite hello<br>
+            The one I never get tired of saying hello to<br>
+            The one I always want beside me<br>
+            The one I always want to come home to
+          </p>
+
+          <p>
+            They say you will be my hardest goodbye<br>
+            But I do not want to say goodbye<br>
+            Because what we have means too much to me<br>
+            And I still want you by my side
+          </p>
+
+          <p>
+            You are my favourite person<br>
+            My safe place and my home<br>
+            And even when things get hard<br>
+            You are still the one I want to hold
+          </p>
+
+          <p>
+            If I have to choose you all over again<br>
+            I will choose you every time<br>
+            Because a love like yours is rare<br>
+            And I am glad to call you mine
+          </p>
+
+          <p>
+            You will always be my favourite hello<br>
+            But my hardest goodbye you will never be<br>
+            Because we do not do goodbyes forever<br>
+            It will always be you and me ❤️
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SURPRISE GIFT -->
+    <section class="gift-section">
+      <div class="section-heading">
+        <span>08 — SOMETHING SPECIAL</span>
+        <h2>Your Surprise Gift</h2>
+        <p>Because birthdays deserve a little surprise.</p>
+      </div>
+
+      <div class="game-card gift-card">
+        <div class="puzzle-symbol">🎁</div>
+        <p class="eyebrow">A LITTLE PRESENT FOR YOU</p>
+        <h3>Are you ready to see what I got you?</h3>
+
+        <button class="gold-btn" onclick="revealGift()">OPEN YOUR GIFT ✦</button>
+
+        <div id="giftReveal" class="hidden secret-message">
+          <span>✦ SURPRISE! ✦</span>
+          <h2 class="gift-title">GTA 6</h2>
+          <p>Enjoy your present, Pooh Bear! 🐻🧡</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIS MUM'S TRIBUTE -->
+    <section class="mum-section" id="yourMum">
+      <div class="mum-glow"></div>
+
+      <div class="mum-content">
+        <span class="mum-label">A MOMENT OF LOVE</span>
+
+        <div class="mum-photo-frame">
+          <img src="images/IMG_6926.jpeg" alt="A photograph of your mum">
+        </div>
+
+        <h2>A Little Thought<br>For Your Mum</h2>
+        <div class="mum-divider">✦</div>
+
+        <p>
+          I know that today is a day to celebrate you,
+          but I also know that there may be a part of
+          your heart wishing your mum could be here
+          to share this special day with you.
+        </p>
+
+        <p>
+          I hope the beautiful memories you carry of her
+          bring you comfort, and that you always feel
+          surrounded by love.
+        </p>
+
+        <p>
+          No matter how much time passes, the people
+          who mean so much to us remain a part of
+          our story.
+        </p>
+
+        <p class="mum-closing">
+          Sending love to a part of your heart
+          that will always be special. ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- POEM FOR HIS MUM -->
+    <section class="mum-poem-section">
+      <div class="poem-card mum-poem-card">
+        <p class="poem-label">WITH LOVE AND RESPECT</p>
+        <h2>For Your Mum</h2>
+
+        <div class="poem-lines">
+          <p>
+            This might be hard to write<br>
+            Don't worry I'll just hold tight<br>
+            Your son is the best<br>
+            Honestly he's better than the rest
+          </p>
+
+          <p>
+            He's different you really did your best<br>
+            I'm happy to be with your son I feel blessed<br>
+            He thinks of you every day<br>
+            Sometimes it's hard for him to say
+          </p>
+
+          <p>
+            I know you're up there watching<br>
+            Smiling down at him it's everything<br>
+            I know how much he adores you<br>
+            And I want to say I do too
+          </p>
+
+          <p>
+            Thank you for the son you raised<br>
+            Honestly I'm very amazed<br>
+            We all love you to pieces<br>
+            And may you continue to rest in peace
+          </p>
+        </div>
+
+        <div class="mum-divider">✦</div>
+        <p class="mum-closing">With love. ❤️</p>
+      </div>
+    </section>
+
+    <!-- FINAL BIRTHDAY MESSAGE -->
+    <footer class="finale">
+      <div class="gold-star">✦</div>
+      <p class="eyebrow">AND FINALLY...</p>
+
+      <h1>Happy Birthday,<br><span>Pooh Bear 🐻🧡</span></h1>
+
+      <div class="letter-container">
+        <div class="envelope" id="envelope" onclick="openLetter()">
+          <div class="envelope-icon">✉</div>
+          <h3>To my Pooh Bear 🐻🧡</h3>
+          <p>Tap to open your birthday message</p>
+          <span class="seal">♥</span>
+        </div>
+
+        <div class="letter" id="letter">
+          <p class="letter-date">A LITTLE NOTE FOR YOU</p>
+          <h3>My Dear Ejiro,</h3>
+
+          <p>Happy birthday, Pooh Bear. ❤️</p>
+
+          <p>I hope today reminds you of how special you are and how much goodness you deserve.</p>
+
+          <p>We've shared little moments, funny memories, conversations and experiences that have become part of our story. I wouldn't want to pretend that every moment has been perfect, but I am grateful for the beautiful memories we have made.</p>
+
+          <p>As you begin another year, I pray that life is gentle with you. May your dreams find their way to you, may your efforts bring beautiful results, and may you always have reasons to smile.</p>
+
+          <p>Here's to more laughter, growth, beautiful experiences and memories worth keeping.</p>
+
+          <h3 class="signature">With love, Uchechi. 🧡</h3>
+        </div>
+      </div>
+
+      <button class="gold-btn" onclick="celebrate()">CELEBRATE AGAIN ✨</button>
+      <p class="small-note">A little corner of the universe, made just for you.</p>
+    </footer>
+
+  </main>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
